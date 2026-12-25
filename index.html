@@ -27,9 +27,9 @@
       --paper-edge: #e3d6be;
       --ink: #221c18;
       --ink-muted: #695c4e;
-      --leather-1: #0c1320;
-      --leather-2: #152236;
-      --leather-3: #080d16;
+      --leather-1: #3b0b15;
+      --leather-2: #5c1322;
+      --leather-3: #22050b;
       --foil: rgba(158, 216, 255, 0.65);
     }
 
@@ -813,11 +813,11 @@
     }
     .closed-front {
       background:
-        radial-gradient(ellipse at 50% 48%, rgba(101, 186, 255, 0.14), transparent 58%),
-        radial-gradient(ellipse at 25% 18%, rgba(158, 216, 255, 0.14), transparent 48%),
+        radial-gradient(ellipse at 50% 48%, rgba(168, 38, 62, 0.24), transparent 60%),
+        radial-gradient(ellipse at 25% 18%, rgba(214, 92, 114, 0.14), transparent 48%),
         repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px),
-        linear-gradient(150deg, #16243a 0%, #0d1626 52%, #070c16 100%);
-      border: 1px solid rgba(158, 216, 255, 0.28);
+        linear-gradient(150deg, #641625 0%, #430d18 52%, #26060d 100%);
+      border: 1px solid rgba(232, 178, 186, 0.28);
       box-shadow:
         inset 24px 0 36px -14px rgba(0, 0, 0, 0.75),
         inset -2px 0 6px rgba(255, 255, 255, 0.06),
@@ -837,13 +837,13 @@
       left: 0;
       width: 28px;
       background: linear-gradient(90deg, rgba(0, 0, 0, 0.62), rgba(255, 255, 255, 0.05) 55%, rgba(0, 0, 0, 0.45) 85%, transparent);
-      border-right: 1px solid rgba(158, 216, 255, 0.12);
+      border-right: 1px solid rgba(232, 178, 186, 0.14);
     }
     .closed-front::after {
       content: "";
       position: absolute;
       inset: 16px 16px 16px 36px;
-      border: 1px dashed rgba(158, 216, 255, 0.28);
+      border: 1px dashed rgba(232, 178, 186, 0.30);
       border-radius: 6px 12px 12px 6px;
       pointer-events: none;
     }
@@ -865,23 +865,202 @@
       z-index: 2;
       pointer-events: none;
     }
-    .cover-monogram {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(220px, 44vh, 340px);
-      font-weight: 700;
-      line-height: 1;
-      padding: 0 0.08em;
-      margin: 0;
+    .cover-tree-wrap {
       position: relative;
       z-index: 2;
+      width: min(410px, 96%);
+      max-height: 96%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       user-select: none;
       -webkit-user-select: none;
-      background: linear-gradient(180deg, #ffffff 0%, #d4eeff 46%, #65baff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 8px 30px rgba(101, 186, 255, 0.36)) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55));
-      transform: translateY(-0.04em);
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.56));
+    }
+    .cover-tree-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+    .tree-cable-shadow {
+      fill: none;
+      stroke: rgba(0, 0, 0, 0.72);
+      stroke-width: 4.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: blur(0.6px);
+    }
+    .tree-cable-wire {
+      fill: none;
+      stroke: #122118;
+      stroke-width: 2.0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tree-cable-twist {
+      fill: none;
+      stroke: rgba(58, 96, 72, 0.65);
+      stroke-width: 1.1;
+      stroke-linecap: round;
+      stroke-dasharray: 2.6 3.2;
+    }
+    .tree-cable-back {
+      fill: none;
+      stroke: #09120d;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      opacity: 0.82;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    }
+    .tree-star-cable-shadow {
+      fill: none;
+      stroke: rgba(0, 0, 0, 0.48);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tree-star-cable-wire {
+      fill: none;
+      stroke: rgba(246, 243, 234, 0.68);
+      stroke-width: 1.0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tree-star-cable-back {
+      fill: none;
+      stroke: rgba(235, 230, 218, 0.42);
+      stroke-width: 1.0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tree-tier-shadow {
+      pointer-events: none;
+    }
+    .tree-light-unit {
+      transform-box: fill-box;
+      transform-origin: center top;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+    }
+    .tree-light-halo-anim {
+      animation: treeHaloPulse var(--tdur, 4.2s) ease-in-out infinite;
+      animation-delay: var(--td, 0s);
+    }
+    .tree-light-bulb-anim {
+      animation: treeBulbPulse var(--tdur, 4.2s) ease-in-out infinite;
+      animation-delay: var(--td, 0s);
+    }
+    .tree-light-socket {
+      fill: #1b2820;
+      stroke: #0a120d;
+      stroke-width: 0.55;
+    }
+    .tree-light-collar {
+      fill: #3e5246;
+    }
+    .tree-light-bulb-body {
+      stroke: rgba(255, 255, 255, 0.34);
+      stroke-width: 0.55;
+    }
+    .tree-light-spec {
+      fill: rgba(255, 255, 255, 0.88);
+    }
+    .tree-light-letter {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 9.8px;
+      font-weight: 900;
+      text-anchor: middle;
+      dominant-baseline: central;
+      fill: var(--tlet, #fbf9f3);
+      paint-order: stroke;
+      stroke: var(--tstr, rgba(0, 0, 0, 0.58));
+      stroke-width: 1.45px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .tree-star-node {
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+    }
+    .tree-star-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pearlSparkTwist var(--sdur, 3.8s) ease-in-out infinite;
+      animation-delay: var(--sd, 0s);
+    }
+    @keyframes treeHaloPulse {
+      0%, 100% { opacity: 0.24; }
+      32% { opacity: 1; }
+      58% { opacity: 0.52; }
+      78% { opacity: 0.96; }
+    }
+    @keyframes treeBulbPulse {
+      0%, 100% { opacity: 0.58; }
+      32% { opacity: 1; }
+      58% { opacity: 0.76; }
+      78% { opacity: 0.98; }
+    }
+    .tree-star-inner {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pearlStarShimmer var(--sdur, 3.8s) ease-in-out infinite;
+      animation-delay: var(--sd, 0s);
+    }
+    @keyframes pearlStarShimmer {
+      0%, 100% {
+        opacity: 0.68;
+        transform: rotate(-8deg) scale(0.90);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 2px rgba(248, 245, 236, 0.30));
+      }
+      35% {
+        opacity: 0.90;
+        transform: rotate(10deg) scale(1.05);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 4px rgba(255, 253, 246, 0.52));
+      }
+      65% {
+        opacity: 0.74;
+        transform: rotate(-3deg) scale(0.95);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 2.5px rgba(248, 245, 236, 0.35));
+      }
+      84% {
+        opacity: 0.88;
+        transform: rotate(7deg) scale(1.04);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 4.5px rgba(255, 253, 246, 0.50));
+      }
+    }
+    @keyframes pearlSparkTwist {
+      0%, 100% {
+        opacity: 0.06;
+        transform: rotate(0deg) scale(0.4);
+      }
+      35% {
+        opacity: 0.50;
+        transform: rotate(45deg) scale(0.92);
+      }
+      65% {
+        opacity: 0.10;
+        transform: rotate(75deg) scale(0.5);
+      }
+      84% {
+        opacity: 0.45;
+        transform: rotate(110deg) scale(0.86);
+      }
+    }
+    .tree-year-star-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: goldStarGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes goldStarGlow {
+      0%, 100% {
+        opacity: 0.92;
+        transform: scale(0.97);
+        filter: drop-shadow(0 0 8px rgba(255, 214, 70, 0.78)) drop-shadow(0 0 18px rgba(245, 183, 0, 0.52));
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.07);
+        filter: drop-shadow(0 0 12px rgba(255, 235, 130, 1)) drop-shadow(0 0 26px rgba(255, 196, 0, 0.88));
+      }
     }
 
     .open-book-frame {
@@ -891,8 +1070,8 @@
       border-radius: 16px;
       background:
         repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0 2px, transparent 2px 5px),
-        linear-gradient(160deg, #162337 0%, #0b1220 55%, #070c15 100%);
-      border: 1px solid rgba(158, 216, 255, 0.22);
+        linear-gradient(160deg, #611523 0%, #3d0c16 55%, #23060c 100%);
+      border: 1px solid rgba(232, 178, 186, 0.24);
       box-shadow:
         0 38px 95px rgba(0, 0, 0, 0.78),
         0 14px 32px rgba(0, 0, 0, 0.55),
@@ -908,7 +1087,7 @@
       content: "";
       position: absolute;
       inset: 7px 9px;
-      border: 1px dashed rgba(158, 216, 255, 0.16);
+      border: 1px dashed rgba(232, 178, 186, 0.20);
       border-radius: 11px;
       pointer-events: none;
     }
@@ -1702,8 +1881,8 @@
       .closed-front {
         padding: 16px 16px 16px 36px;
       }
-      .cover-monogram {
-        font-size: clamp(190px, 56vw, 270px);
+      .cover-tree-wrap {
+        width: min(340px, 94%);
       }
       .btn-ghost {
         padding: 9px 12px;
@@ -1712,7 +1891,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .glow-line, .live-dot, .holiday-lights span { animation: none !important; }
+      .glow-line, .live-dot, .holiday-lights span, .tree-light-node, .tree-star-node { animation: none !important; }
     }
   </style>
 </head>
@@ -1871,7 +2050,114 @@
           <div class="closed-pages-base" aria-hidden="true"></div>
           <div class="closed-cover-door">
             <div class="closed-front">
-              <span class="cover-monogram" aria-hidden="true">E</span>
+              <div class="cover-tree-wrap" aria-hidden="true">
+                <svg class="cover-tree-svg" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="treePineTop" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2e7a4f"/>
+                      <stop offset="100%" stop-color="#17452c"/>
+                    </linearGradient>
+                    <linearGradient id="treePineMid" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#286d46"/>
+                      <stop offset="100%" stop-color="#133a25"/>
+                    </linearGradient>
+                    <linearGradient id="treePineBot" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#225e3c"/>
+                      <stop offset="100%" stop-color="#0f2f1e"/>
+                    </linearGradient>
+                    <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#3c2214"/>
+                      <stop offset="50%" stop-color="#6b4028"/>
+                      <stop offset="100%" stop-color="#2f190e"/>
+                    </linearGradient>
+                    <radialGradient id="pearlStarGrad" cx="42%" cy="35%" r="68%">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="52%" stop-color="#f7f4ec"/>
+                      <stop offset="85%" stop-color="#e7e1d3"/>
+                      <stop offset="100%" stop-color="#cfc6b4"/>
+                    </radialGradient>
+                    <filter id="pearlGlow" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <radialGradient id="goldStarGrad" cx="42%" cy="35%" r="68%">
+                      <stop offset="0%" stop-color="#fffbe6"/>
+                      <stop offset="48%" stop-color="#ffe066"/>
+                      <stop offset="82%" stop-color="#f5b700"/>
+                      <stop offset="100%" stop-color="#c48a00"/>
+                    </radialGradient>
+                    <filter id="goldGlow" x="-70%" y="-70%" width="240%" height="240%">
+                      <feGaussianBlur stdDeviation="5" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <radialGradient id="bulbGradR" cx="38%" cy="32%" r="72%">
+                      <stop offset="0%" stop-color="#ffe6ea"/>
+                      <stop offset="32%" stop-color="#ff5c77"/>
+                      <stop offset="78%" stop-color="#d41c3c"/>
+                      <stop offset="100%" stop-color="#7a091d"/>
+                    </radialGradient>
+                    <radialGradient id="bulbGradY" cx="38%" cy="32%" r="72%">
+                      <stop offset="0%" stop-color="#fffff0"/>
+                      <stop offset="32%" stop-color="#ffe45c"/>
+                      <stop offset="78%" stop-color="#d99f00"/>
+                      <stop offset="100%" stop-color="#7a5600"/>
+                    </radialGradient>
+                    <radialGradient id="bulbGradB" cx="38%" cy="32%" r="72%">
+                      <stop offset="0%" stop-color="#e8f6ff"/>
+                      <stop offset="32%" stop-color="#4db8ff"/>
+                      <stop offset="78%" stop-color="#0b6bd1"/>
+                      <stop offset="100%" stop-color="#05326b"/>
+                    </radialGradient>
+                    <radialGradient id="bulbGradG" cx="38%" cy="32%" r="72%">
+                      <stop offset="0%" stop-color="#ebfff3"/>
+                      <stop offset="32%" stop-color="#42ed8d"/>
+                      <stop offset="78%" stop-color="#0ca64e"/>
+                      <stop offset="100%" stop-color="#055226"/>
+                    </radialGradient>
+                    <radialGradient id="haloGradR" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0.82"/>
+                      <stop offset="50%" stop-color="#ff1f47" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#ff1f47" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="haloGradY" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffe05c" stop-opacity="0.82"/>
+                      <stop offset="50%" stop-color="#ffc107" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#ffc107" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="haloGradB" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#5cc2ff" stop-opacity="0.82"/>
+                      <stop offset="50%" stop-color="#1e88ff" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#1e88ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="haloGradG" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#52f297" stop-opacity="0.80"/>
+                      <stop offset="50%" stop-color="#00c853" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#00c853" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="160" cy="364" rx="88" ry="14" fill="rgba(0,0,0,0.34)"/>
+                  <g id="treeCableBackLayer"></g>
+                  <g id="treeStarCableBackLayer"></g>
+                  <rect x="142" y="314" width="36" height="50" rx="5" fill="url(#treeTrunk)"/>
+                  <path d="M160 198 C196 244, 240 282, 272 318 C236 330, 198 334, 160 334 C122 334, 84 330, 48 318 C80 282, 124 244, 160 198 Z" fill="url(#treePineBot)"/>
+                  <path class="tree-tier-shadow" d="M74 260 C106 278, 214 278, 246 260 L236 246 C206 258, 114 258, 84 246 Z" fill="rgba(4, 14, 9, 0.56)"/>
+                  <path d="M160 144 C190 184, 224 222, 250 256 C220 268, 190 272, 160 272 C130 272, 100 268, 70 256 C96 222, 130 184, 160 144 Z" fill="url(#treePineMid)"/>
+                  <path class="tree-tier-shadow" d="M90 202 C120 220, 200 220, 230 202 L222 188 C194 198, 126 198, 98 188 Z" fill="rgba(4, 14, 9, 0.54)"/>
+                  <path d="M160 98 C184 134, 210 166, 232 198 C208 208, 184 212, 160 212 C136 212, 112 208, 88 198 C110 166, 136 134, 160 98 Z" fill="url(#treePineTop)"/>
+                  <path class="tree-tier-shadow" d="M114 148 C136 164, 184 164, 206 148 L199 136 C178 144, 142 144, 121 136 Z" fill="rgba(4, 14, 9, 0.52)"/>
+                  <path d="M160 66 C176 92, 194 118, 208 144 C192 150, 176 154, 160 154 C144 154, 128 150, 112 144 C126 118, 144 92, 160 66 Z" fill="url(#treePineTop)"/>
+                  <g id="treeStarCableLayer"></g>
+                  <g id="treeCableFrontLayer"></g>
+                  <g id="treeLightsLayer"></g>
+                  <g id="treeStarsLayer"></g>
+                </svg>
+              </div>
             </div>
             <div class="closed-inside" aria-hidden="true"></div>
           </div>
@@ -3071,6 +3357,328 @@
         if (dx > 0 && currentPage > 0) turnToPage(currentPage - 1);
       }
     }, { passive: true });
+
+    function buildCoverTree() {
+      const cableBackLayer = document.getElementById("treeCableBackLayer");
+      const cableFrontLayer = document.getElementById("treeCableFrontLayer");
+      const lightsLayer = document.getElementById("treeLightsLayer");
+      const starCableBackLayer = document.getElementById("treeStarCableBackLayer");
+      const starCableLayer = document.getElementById("treeStarCableLayer");
+      const starsLayer = document.getElementById("treeStarsLayer");
+      if (!cableBackLayer || !cableFrontLayer || !lightsLayer || !starCableBackLayer || !starCableLayer || !starsLayer) return;
+
+      const ns = "http://www.w3.org/2000/svg";
+      const slots = [
+        [138, 108, 12], [182, 118, -14],
+        [114, 148, 18], [146, 160, 6], [178, 164, -6], [208, 154, -18],
+        [95, 192, 20], [124, 206, 12], [153, 213, 4], [181, 212, -4], [206, 204, -12], [229, 192, -20],
+        [72, 240, 22], [98, 254, 14], [125, 263, 8], [152, 268, 2], [179, 268, -2], [205, 262, -8], [229, 252, -14], [249, 238, -22],
+        [51, 286, 22], [74, 300, 14], [98, 309, 9], [123, 316, 4], [148, 320, 1], [173, 320, -1], [198, 316, -4], [222, 309, -9], [246, 299, -14], [268, 288, -22]
+      ];
+      const palette = [
+        { bg: "url(#bulbGradR)", hg: "url(#haloGradR)" },
+        { bg: "url(#bulbGradY)", hg: "url(#haloGradY)" },
+        { bg: "url(#bulbGradB)", hg: "url(#haloGradB)" },
+        { bg: "url(#bulbGradG)", hg: "url(#haloGradG)" }
+      ];
+
+      const startMs = Date.parse("2026-11-30T00:00:00+03:00");
+      const nowMs = Date.now();
+      const totalDays = Math.max(0, Math.floor((nowMs - startMs) / 86400000));
+      const starCount = Math.floor(totalDays / 30);
+      const lightCount = totalDays % 30;
+
+      cableBackLayer.innerHTML = "";
+      cableFrontLayer.innerHTML = "";
+      lightsLayer.innerHTML = "";
+      starCableBackLayer.innerHTML = "";
+      starCableLayer.innerHTML = "";
+      starsLayer.innerHTML = "";
+
+      const active = slots.slice(0, lightCount);
+      let frontSegments = [];
+      let backSegments = [];
+      let currentFront = active.length > 0 ? `M ${active[0][0].toFixed(1)} ${active[0][1].toFixed(1)}` : "";
+
+      for (let i = 1; i < active.length; i++) {
+        const p0 = active[i - 1];
+        const p1 = active[i];
+        const wrapSpiral = p1[0] < p0[0];
+        if (wrapSpiral) {
+          const rightEdgeX = p0[0] + 22;
+          const rightEdgeY = p0[1] - 4;
+          const leftEdgeX = p1[0] - 22;
+          const leftEdgeY = p1[1] - 6;
+          currentFront += ` Q ${(p0[0] + 13).toFixed(1)} ${(p0[1] + 5).toFixed(1)} ${rightEdgeX.toFixed(1)} ${rightEdgeY.toFixed(1)}`;
+          frontSegments.push(currentFront);
+
+          const midBackY = (rightEdgeY + leftEdgeY) / 2 - 4;
+          backSegments.push(
+            `M ${rightEdgeX.toFixed(1)} ${rightEdgeY.toFixed(1)} C ${(rightEdgeX + 18).toFixed(1)} ${(rightEdgeY + 8).toFixed(1)}, ${(leftEdgeX - 18).toFixed(1)} ${(midBackY + 12).toFixed(1)}, ${leftEdgeX.toFixed(1)} ${leftEdgeY.toFixed(1)}`
+          );
+
+          currentFront = `M ${leftEdgeX.toFixed(1)} ${leftEdgeY.toFixed(1)} Q ${(p1[0] - 11).toFixed(1)} ${(p1[1] + 5).toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+        } else {
+          const dx = Math.abs(p1[0] - p0[0]);
+          const sag = Math.min(14, Math.max(6, dx * 0.34));
+          const mx = (p0[0] + p1[0]) / 2;
+          const my = (p0[1] + p1[1]) / 2 + sag;
+          currentFront += ` Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+        }
+      }
+      if (currentFront) frontSegments.push(currentFront);
+
+      for (let b = 0; b < backSegments.length; b++) {
+        const pb = document.createElementNS(ns, "path");
+        pb.setAttribute("d", backSegments[b]);
+        pb.setAttribute("class", "tree-cable-back");
+        cableBackLayer.appendChild(pb);
+      }
+
+      for (let f = 0; f < frontSegments.length; f++) {
+        const d = frontSegments[f];
+        const pShadow = document.createElementNS(ns, "path");
+        pShadow.setAttribute("d", d);
+        pShadow.setAttribute("class", "tree-cable-shadow");
+        cableFrontLayer.appendChild(pShadow);
+
+        const pWire = document.createElementNS(ns, "path");
+        pWire.setAttribute("d", d);
+        pWire.setAttribute("class", "tree-cable-wire");
+        cableFrontLayer.appendChild(pWire);
+
+        const pTwist = document.createElementNS(ns, "path");
+        pTwist.setAttribute("d", d);
+        pTwist.setAttribute("class", "tree-cable-twist");
+        cableFrontLayer.appendChild(pTwist);
+      }
+
+      for (let i = 0; i < active.length; i++) {
+        const pt = active[i];
+        const col = palette[i % palette.length];
+        const isE = i % 2 === 0;
+        const letter = isE ? "E" : "B";
+        const letColor = isE ? "#fbf9f3" : "#0b0b0d";
+        const letStroke = isE ? "rgba(0, 0, 0, 0.56)" : "rgba(255, 255, 255, 0.58)";
+        const delay = ((i * 0.43) % 4.6).toFixed(2) + "s";
+        const dur = (3.4 + (i % 5) * 0.45).toFixed(2) + "s";
+
+        const unit = document.createElementNS(ns, "g");
+        unit.setAttribute("class", "tree-light-unit");
+        unit.setAttribute("transform", `translate(${pt[0]}, ${pt[1]}) rotate(${pt[2]})`);
+        unit.style.setProperty("--td", delay);
+        unit.style.setProperty("--tdur", dur);
+        unit.style.setProperty("--tlet", letColor);
+        unit.style.setProperty("--tstr", letStroke);
+
+        const halo = document.createElementNS(ns, "circle");
+        halo.setAttribute("cx", "0");
+        halo.setAttribute("cy", "14.2");
+        halo.setAttribute("r", "17.5");
+        halo.setAttribute("fill", col.hg);
+        halo.setAttribute("class", "tree-light-halo-anim");
+        unit.appendChild(halo);
+
+        const socket = document.createElementNS(ns, "rect");
+        socket.setAttribute("x", "-3.2");
+        socket.setAttribute("y", "-1.4");
+        socket.setAttribute("width", "6.4");
+        socket.setAttribute("height", "5.4");
+        socket.setAttribute("rx", "1.3");
+        socket.setAttribute("class", "tree-light-socket");
+        unit.appendChild(socket);
+
+        const collar = document.createElementNS(ns, "rect");
+        collar.setAttribute("x", "-3.8");
+        collar.setAttribute("y", "3.4");
+        collar.setAttribute("width", "7.6");
+        collar.setAttribute("height", "1.7");
+        collar.setAttribute("rx", "0.75");
+        collar.setAttribute("class", "tree-light-collar");
+        unit.appendChild(collar);
+
+        const bulbG = document.createElementNS(ns, "g");
+        bulbG.setAttribute("class", "tree-light-bulb-anim");
+
+        const bulb = document.createElementNS(ns, "path");
+        bulb.setAttribute("d", "M -3.5 4.8 C -7.4 7.8, -8.4 14.4, -6.0 18.6 C -3.8 22.0, 3.8 22.0, 6.0 18.6 C 8.4 14.4, 7.4 7.8, 3.5 4.8 Z");
+        bulb.setAttribute("fill", col.bg);
+        bulb.setAttribute("class", "tree-light-bulb-body");
+        bulbG.appendChild(bulb);
+
+        const spec = document.createElementNS(ns, "ellipse");
+        spec.setAttribute("cx", "-3.0");
+        spec.setAttribute("cy", "9.8");
+        spec.setAttribute("rx", "1.1");
+        spec.setAttribute("ry", "2.6");
+        spec.setAttribute("transform", "rotate(18 -3.0 9.8)");
+        spec.setAttribute("class", "tree-light-spec");
+        bulbG.appendChild(spec);
+
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", "0");
+        txt.setAttribute("y", "14.2");
+        txt.setAttribute("transform", `rotate(${-pt[2]} 0 14.2)`);
+        txt.setAttribute("class", "tree-light-letter");
+        txt.textContent = letter;
+        bulbG.appendChild(txt);
+
+        unit.appendChild(bulbG);
+        lightsLayer.appendChild(unit);
+      }
+
+      function starPath(cx, cy, outerR, innerR) {
+        let d = "";
+        for (let k = 0; k < 10; k++) {
+          const angle = -Math.PI / 2 + (k * Math.PI) / 5;
+          const r = k % 2 === 0 ? outerR : innerR;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          d += (k === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+        }
+        return d + "Z";
+      }
+
+      const pearlSpots = [
+        [160, 88, -24],
+        [129, 136, 30], [160, 141, -18], [194, 152, 26],
+        [104, 178, -26], [162, 192, 22], [220, 184, -34],
+        [82, 224, 34], [136, 238, -22], [188, 238, 29], [234, 226, -31],
+        [160, 292, 18]
+      ];
+      const hasYearStar = totalDays >= 365;
+      const visibleMonthStars = Math.min(starCount, pearlSpots.length);
+
+      if (visibleMonthStars >= 2) {
+        let sFront = `M ${pearlSpots[0][0].toFixed(1)} ${pearlSpots[0][1].toFixed(1)}`;
+        const sFrontList = [];
+        const sBackList = [];
+        for (let s = 1; s < visibleMonthStars; s++) {
+          const s0 = pearlSpots[s - 1];
+          const s1 = pearlSpots[s];
+          const newBand = s1[0] < s0[0] || (s0[1] < 100 && s1[1] > 120);
+          if (newBand) {
+            const rEdgeX = s0[0] + (s0[1] < 100 ? 34 : 26);
+            const rEdgeY = s0[1] + 2;
+            const lEdgeX = s1[0] - (s1[1] > 270 ? 68 : 26);
+            const lEdgeY = s1[1] - 4;
+            sFront += ` Q ${(s0[0] + 18).toFixed(1)} ${(s0[1] + 9).toFixed(1)} ${rEdgeX.toFixed(1)} ${rEdgeY.toFixed(1)}`;
+            sFrontList.push(sFront);
+
+            const bMidY = (rEdgeY + lEdgeY) / 2 - 4;
+            sBackList.push(
+              `M ${rEdgeX.toFixed(1)} ${rEdgeY.toFixed(1)} C ${(rEdgeX + 20).toFixed(1)} ${(rEdgeY + 8).toFixed(1)}, ${(lEdgeX - 20).toFixed(1)} ${(bMidY + 12).toFixed(1)}, ${lEdgeX.toFixed(1)} ${lEdgeY.toFixed(1)}`
+            );
+
+            sFront = `M ${lEdgeX.toFixed(1)} ${lEdgeY.toFixed(1)} Q ${(s1[0] - 16).toFixed(1)} ${(s1[1] + 8).toFixed(1)} ${s1[0].toFixed(1)} ${s1[1].toFixed(1)}`;
+          } else {
+            const dx = Math.abs(s1[0] - s0[0]);
+            const sag = Math.min(13, Math.max(6, dx * 0.28));
+            const smx = (s0[0] + s1[0]) / 2;
+            const smy = (s0[1] + s1[1]) / 2 + sag;
+            sFront += ` Q ${smx.toFixed(1)} ${smy.toFixed(1)} ${s1[0].toFixed(1)} ${s1[1].toFixed(1)}`;
+          }
+        }
+        if (sFront) sFrontList.push(sFront);
+
+        for (let b = 0; b < sBackList.length; b++) {
+          const sb = document.createElementNS(ns, "path");
+          sb.setAttribute("d", sBackList[b]);
+          sb.setAttribute("class", "tree-star-cable-back");
+          starCableBackLayer.appendChild(sb);
+        }
+
+        for (let f = 0; f < sFrontList.length; f++) {
+          const fd = sFrontList[f];
+          const spShadow = document.createElementNS(ns, "path");
+          spShadow.setAttribute("d", fd);
+          spShadow.setAttribute("class", "tree-star-cable-shadow");
+          starCableLayer.appendChild(spShadow);
+
+          const spWire = document.createElementNS(ns, "path");
+          spWire.setAttribute("d", fd);
+          spWire.setAttribute("class", "tree-star-cable-wire");
+          starCableLayer.appendChild(spWire);
+        }
+      }
+
+      for (let s = 0; s < visibleMonthStars; s++) {
+        const sp = pearlSpots[s];
+        const sx = sp[0];
+        const sy = sp[1];
+        const sang = sp[2];
+        const outerR = 10.8;
+        const innerR = 4.6;
+        const sdur = (3.2 + (s % 4) * 0.55).toFixed(2) + "s";
+        const sdelay = (s * 0.52).toFixed(2) + "s";
+
+        const sg = document.createElementNS(ns, "g");
+        sg.setAttribute("class", "tree-star-node");
+        sg.setAttribute("transform", `translate(${sx}, ${sy}) rotate(${sang})`);
+
+        const inner = document.createElementNS(ns, "g");
+        inner.setAttribute("class", "tree-star-inner");
+        inner.setAttribute("filter", "url(#pearlGlow)");
+        inner.style.setProperty("--sdur", sdur);
+        inner.style.setProperty("--sd", sdelay);
+
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", starPath(0, 0, outerR, innerR));
+        p.setAttribute("fill", "url(#pearlStarGrad)");
+        p.setAttribute("stroke", "rgba(255,255,255,0.95)");
+        p.setAttribute("stroke-width", "0.95");
+        p.setAttribute("stroke-linejoin", "round");
+        inner.appendChild(p);
+
+        const core = document.createElementNS(ns, "circle");
+        core.setAttribute("cx", "0");
+        core.setAttribute("cy", "0");
+        core.setAttribute("r", (innerR * 0.44).toFixed(2));
+        core.setAttribute("fill", "#ffffff");
+        core.setAttribute("opacity", "0.96");
+        inner.appendChild(core);
+
+        const spark = document.createElementNS(ns, "path");
+        spark.setAttribute(
+          "d",
+          "M 0 -8.2 L 1.15 -1.15 L 8.2 0 L 1.15 1.15 L 0 8.2 L -1.15 1.15 L -8.2 0 L -1.15 -1.15 Z"
+        );
+        spark.setAttribute("fill", "#ffffff");
+        spark.setAttribute("class", "tree-star-spark");
+        spark.style.setProperty("--sdur", sdur);
+        spark.style.setProperty("--sd", sdelay);
+        inner.appendChild(spark);
+
+        sg.appendChild(inner);
+        starsLayer.appendChild(sg);
+      }
+
+      if (hasYearStar) {
+        const yg = document.createElementNS(ns, "g");
+        yg.setAttribute("class", "tree-year-star-node");
+        yg.setAttribute("filter", "url(#goldGlow)");
+
+        const yp = document.createElementNS(ns, "path");
+        yp.setAttribute("d", starPath(160, 54, 22, 9.5));
+        yp.setAttribute("fill", "url(#goldStarGrad)");
+        yp.setAttribute("stroke", "rgba(255,250,210,0.96)");
+        yp.setAttribute("stroke-width", "1.2");
+        yp.setAttribute("stroke-linejoin", "round");
+        yg.appendChild(yp);
+
+        const ycore = document.createElementNS(ns, "circle");
+        ycore.setAttribute("cx", "160");
+        ycore.setAttribute("cy", "54");
+        ycore.setAttribute("r", "4.0");
+        ycore.setAttribute("fill", "#fffef0");
+        ycore.setAttribute("opacity", "0.96");
+        yg.appendChild(ycore);
+
+        starsLayer.appendChild(yg);
+      }
+    }
+    buildCoverTree();
+    setInterval(buildCoverTree, 60000);
 
     uInput.focus();
   })();
