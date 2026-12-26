@@ -2139,6 +2139,15 @@
                       <stop offset="50%" stop-color="#00c853" stop-opacity="0.32"/>
                       <stop offset="100%" stop-color="#00c853" stop-opacity="0"/>
                     </radialGradient>
+                    <clipPath id="bulbClip">
+                      <path d="M -3.5 4.8 C -7.4 7.8, -8.4 14.4, -6.0 18.6 C -3.8 22.0, 3.8 22.0, 6.0 18.6 C 8.4 14.4, 7.4 7.8, 3.5 4.8 Z"/>
+                    </clipPath>
+                    <radialGradient id="bulbGlassShade" cx="38%" cy="30%" r="74%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+                      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.0"/>
+                      <stop offset="82%" stop-color="#000000" stop-opacity="0.16"/>
+                      <stop offset="100%" stop-color="#000000" stop-opacity="0.38"/>
+                    </radialGradient>
                   </defs>
                   <ellipse cx="160" cy="364" rx="88" ry="14" fill="rgba(0,0,0,0.34)"/>
                   <g id="treeCableBackLayer"></g>
@@ -3505,6 +3514,43 @@
         bulb.setAttribute("class", "tree-light-bulb-body");
         bulbG.appendChild(bulb);
 
+        const letterAngles = [
+          -18, 22, -24, 11, -13, 25,
+          16, -9, 20, -21, 7, -15,
+          24, -12, 5, -26, 14, -7, 19, -23,
+          9, -19, 17, -6, 23, -14, 12, -25, 21, -11
+        ];
+        const la = letterAngles[i % letterAngles.length];
+        const rad = (la * Math.PI) / 180;
+        const shiftX = Math.sin(rad) * 1.15;
+        const shiftY = (Math.cos(rad) - 1) * 1.05;
+        const skewX = la * 0.42;
+        const scaleX = 0.90 + Math.abs(Math.cos(rad)) * 0.08;
+        const scaleY = 0.94 + Math.cos(rad) * 0.08;
+
+        const letterWrap = document.createElementNS(ns, "g");
+        letterWrap.setAttribute("clip-path", "url(#bulbClip)");
+
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", "0");
+        txt.setAttribute("y", "0");
+        txt.setAttribute(
+          "transform",
+          `translate(${shiftX.toFixed(2)}, ${(14.2 + shiftY).toFixed(2)}) rotate(${la}) skewX(${skewX.toFixed(1)}) scale(${scaleX.toFixed(2)}, ${scaleY.toFixed(2)})`
+        );
+        txt.setAttribute("class", "tree-light-letter");
+        txt.style.opacity = "0.93";
+        txt.textContent = letter;
+        letterWrap.appendChild(txt);
+
+        const glassShade = document.createElementNS(ns, "path");
+        glassShade.setAttribute("d", "M -3.5 4.8 C -7.4 7.8, -8.4 14.4, -6.0 18.6 C -3.8 22.0, 3.8 22.0, 6.0 18.6 C 8.4 14.4, 7.4 7.8, 3.5 4.8 Z");
+        glassShade.setAttribute("fill", "url(#bulbGlassShade)");
+        glassShade.setAttribute("pointer-events", "none");
+        letterWrap.appendChild(glassShade);
+
+        bulbG.appendChild(letterWrap);
+
         const spec = document.createElementNS(ns, "ellipse");
         spec.setAttribute("cx", "-3.0");
         spec.setAttribute("cy", "9.8");
@@ -3513,14 +3559,6 @@
         spec.setAttribute("transform", "rotate(18 -3.0 9.8)");
         spec.setAttribute("class", "tree-light-spec");
         bulbG.appendChild(spec);
-
-        const txt = document.createElementNS(ns, "text");
-        txt.setAttribute("x", "0");
-        txt.setAttribute("y", "14.2");
-        txt.setAttribute("transform", `rotate(${-pt[2]} 0 14.2)`);
-        txt.setAttribute("class", "tree-light-letter");
-        txt.textContent = letter;
-        bulbG.appendChild(txt);
 
         unit.appendChild(bulbG);
         lightsLayer.appendChild(unit);
