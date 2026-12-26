@@ -1412,10 +1412,11 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
-      padding-right: 6px;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 6px 10px 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       position: relative;
       z-index: 4;
       scrollbar-width: thin;
@@ -1438,7 +1439,7 @@
       text-align: left;
       letter-spacing: 0.005em;
       word-spacing: 0.02em;
-      margin: 0;
+      margin: auto 0;
       cursor: text;
       user-select: text;
     }
@@ -1456,14 +1457,9 @@
       font-size: clamp(19px, 1.55vw, 23px);
       line-height: 1.78;
       font-style: italic;
-      text-align: center;
+      text-align: left;
     }
     .diary-paragraph.tier-short::first-letter {
-      float: none;
-      font-size: inherit;
-      padding: 0;
-      line-height: inherit;
-      color: #163d66;
       font-style: normal;
     }
     .diary-paragraph.tier-medium {
@@ -1846,6 +1842,9 @@
       .flip-back {
         border-radius: 4px 8px 8px 4px;
       }
+      .page-body-scroll { padding-top: 8px; padding-bottom: 12px; }
+      .diary-paragraph { margin: 0; }
+      .diary-paragraph.tier-short { margin: auto 0; }
       .diary-paragraph.tier-medium { font-size: 15px; line-height: 1.72; }
       .diary-paragraph.tier-long { font-size: 13.8px; line-height: 1.62; }
       .diary-paragraph.tier-xl { font-size: 12.6px; line-height: 1.52; }
